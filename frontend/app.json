@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Aasra",
+    "slug": "careloop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo_new.png",
+    "scheme": "careloop",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo_new.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo_new.png",
+        "backgroundColor": "#E6F4FE"
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/logo_new.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-audio",
+      "@react-native-vector-icons/ionicons"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
