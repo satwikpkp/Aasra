@@ -16,14 +16,16 @@ export function ProfileSummary({ summary }: Props) {
     <Card style={styles.card} padding="md">
       <View style={styles.header}>
         <View style={styles.identity}>
-          <Text style={styles.name}>{summary.name || "Care profile"}</Text>
+          <View style={styles.nameRow}>
+            <Text style={styles.name}>{summary.name || "Care profile"}</Text>
+            <Badge
+              label={summary.care_status_label}
+              tone={summary.care_status === "active" ? "success" : "warning"}
+              dot
+            />
+          </View>
           <Text style={styles.question}>What does this caregiver need to know right now?</Text>
         </View>
-        <Badge
-          label={summary.care_status_label}
-          tone={summary.care_status === "active" ? "success" : "warning"}
-          dot
-        />
       </View>
       <Text style={styles.meta}>Last updated {formatUpdatedAt(summary.last_updated_at)}</Text>
       {needs.length ? (
@@ -48,6 +50,7 @@ const styles = StyleSheet.create({
   card: { gap: spacing.sm, marginBottom: spacing.md },
   header: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   identity: { flex: 1, gap: 4 },
+  nameRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
   name: { ...typography.h2, color: colors.text, textTransform: "capitalize" },
   question: { ...typography.bodySmall, color: colors.textSecondary },
   meta: { ...typography.caption, color: colors.textMuted },

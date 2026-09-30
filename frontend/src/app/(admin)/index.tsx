@@ -56,11 +56,19 @@ export default function AdminHomeScreen() {
       ) : handover ? (
         <>
           <HandoverBriefing handover={handover} compact />
-          <PrimaryButton
-            label="View full handover"
-            onPress={() => router.push("/(admin)/handover")}
-            icon={<Ionicons name="arrow-forward" size={iconSize.md} color={colors.white} />}
-          />
+          {!handover.has_facts ? (
+            <SecondaryButton
+              label="Add saved facts"
+              onPress={() => router.push("/(admin)/memory")}
+              icon={<Ionicons name="add-outline" size={iconSize.md} color={colors.text} />}
+            />
+          ) : (
+            <PrimaryButton
+              label="View full handover"
+              onPress={() => router.push("/(admin)/handover")}
+              icon={<Ionicons name="arrow-forward" size={iconSize.md} color={colors.white} />}
+            />
+          )}
         </>
       ) : (
         <EmptyState message="No care information yet. Add saved facts to generate a handover." />
