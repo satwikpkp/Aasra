@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
-  profileBadgeText: { ...typography.caption, color: colors.primary, fontWeight: "600" },
+  profileBadgeText: { ...typography.caption, color: colors.primary, fontWeight: "600", textTransform: "capitalize" },
   closeBtn: {
     width: 36,
     height: 36,

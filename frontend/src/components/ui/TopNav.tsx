@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   },
   titleBlock: { flex: 1 },
   title:    { ...typography.h3, fontFamily: typography.h2.fontFamily, color: colors.text, textTransform: "capitalize" },
-  subtitle: { ...typography.caption, color: colors.textSecondary, marginTop: spacing.xs },
+  subtitle: { ...typography.caption, color: colors.textSecondary, marginTop: spacing.xs, textTransform: "capitalize" },
   right: {
     flexDirection: "row",
     alignItems: "center",
