@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   },
   linkText: { flex: 1, gap: 2 },
   linkTitle: { ...typography.body, color: colors.text, fontWeight: "600" },
-  linkToken: { ...typography.caption, color: colors.textSecondary, fontFamily: "monospace" },
+  linkToken: { ...typography.caption, color: colors.textSecondary, fontFamily: typography.numeric.fontFamily },
   meta: { gap: 2 },
   metaText: { ...typography.caption, color: colors.textMuted },
   shareHint: { ...typography.caption, color: colors.warning },

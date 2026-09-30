@@ -106,14 +106,13 @@ export function HandoverBriefing({
     <View style={styles.wrap}>
       <Card padding="md" style={styles.statusCard}>
         <View style={styles.statusHeader}>
-          <Text style={styles.statusTitle}>Current status</Text>
+          <Text style={styles.statusTitle}>Summary</Text>
           {handover.fallback ? (
             <Badge label="Fallback from saved facts" tone="warning" />
           ) : (
             <Badge label="AI-phrased from saved facts" tone="primary" />
           )}
         </View>
-        <Text style={styles.statusBody}>{handover.current_status}</Text>
         <Text style={styles.summary}>{handover.summary}</Text>
         <Text style={styles.generated}>
           Last generated {formatUpdatedAt(handover.generated_at)}

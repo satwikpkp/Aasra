@@ -41,7 +41,7 @@ export default function AdminHomeScreen() {
   const displayName = workspace?.name || profileName || "your child";
 
   return (
-    <Screen navTitle={`Hi, ${displayName}'s parent`} navSubtitle="What does this caregiver need to know right now?">
+    <Screen navTitle={`Hi, ${displayName}'s parent`}>
       {workspace ? (
         <ProfileSummary summary={workspace} />
       ) : loading ? (

@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
   infoText: { flex: 1 },
   infoLabel: { ...typography.label, color: colors.textSecondary },
-  infoValue: { ...typography.body, color: colors.text, fontFamily: "monospace", marginTop: 2 },
+  infoValue: { ...typography.body, color: colors.text, fontFamily: typography.numeric.fontFamily, marginTop: 2 },
   noteCard: { marginBottom: spacing.xl },
   noteRow: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start" },
   noteText: { ...typography.bodySmall, color: colors.textSecondary, flex: 1, lineHeight: 20 },

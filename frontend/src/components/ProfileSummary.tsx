@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   card: { gap: spacing.sm, marginBottom: spacing.md },
   header: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   identity: { flex: 1, gap: 4 },
-  name: { ...typography.h2, color: colors.text },
+  name: { ...typography.h2, color: colors.text, textTransform: "capitalize" },
   question: { ...typography.bodySmall, color: colors.textSecondary },
   meta: { ...typography.caption, color: colors.textMuted },
   needs: { gap: spacing.xs },
