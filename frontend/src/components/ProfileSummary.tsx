@@ -39,7 +39,7 @@ export function ProfileSummary({ summary }: Props) {
         </View>
       ) : (
         <Text style={styles.emptyNeeds}>
-          No key medications or symptoms yet. Add a saved fact below.
+          No key medications or symptoms yet. Add care information below.
         </Text>
       )}
     </Card>

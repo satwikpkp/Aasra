@@ -59,7 +59,7 @@ export default function AdminHomeScreen() {
           <HandoverBriefing handover={handover} compact />
           {!handover.has_facts ? (
             <SecondaryButton
-              label="Add saved facts"
+              label="Add care facts"
               onPress={() => router.push("/(admin)/memory")}
               icon={<Ionicons name="add-outline" size={iconSize.md} color={colors.text} />}
             />
@@ -85,7 +85,7 @@ export default function AdminHomeScreen() {
       <ActionTile
         icon="chatbubble-outline"
         title="Ask the care assistant"
-        subtitle="Test answers from saved care facts"
+        subtitle="Get answers based on care facts"
         onPress={() => router.push("/(admin)/chat")}
       />
       <ActionTile

@@ -41,6 +41,7 @@ export function SharedLogo({ style }: SharedLogoProps) {
         style
       ]}
       resizeMode="contain"
+      accessibilityRole="image"
       accessibilityLabel="Aasra"
     />
   );

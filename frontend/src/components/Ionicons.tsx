@@ -66,12 +66,16 @@ export default function Ionicons({
   name,
   size = 20,
   color = "#000",
-}: Props) {
+  ...rest
+}: Props & any) {
   return (
     <IoniconsLib
       name={name as any}
       size={size}
       color={color}
+      aria-hidden={true}
+      importantForAccessibility="no"
+      {...rest}
     />
   );
 }
