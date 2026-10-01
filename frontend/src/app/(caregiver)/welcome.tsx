@@ -19,7 +19,7 @@ import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { TextField } from "@/components/ui/TextField";
 import { useSession } from "@/context/SessionContext";
 import { api } from "@/services/api";
-import { caregiverAccessMessage } from "@/services/caregiverAccess";
+import { caregiverAccessMessage, normalizeCaregiverToken } from "@/services/caregiverAccess";
 import { colors, spacing, typography } from "@/constants/theme";
 
 export default function CaregiverWelcomeScreen() {
@@ -36,8 +36,9 @@ export default function CaregiverWelcomeScreen() {
   };
 
   const enter = async () => {
+    const inviteToken = normalizeCaregiverToken(token);
     const nameError = !name.trim() ? "Please enter your name." : null;
-    const tokenError = !token.trim()
+    const tokenError = !inviteToken
       ? "Please paste the care link token from the parent."
       : null;
     if (nameError || tokenError) {
@@ -49,8 +50,8 @@ export default function CaregiverWelcomeScreen() {
     try {
       // Validate token AND register caregiver name on the backend in one step.
       // This throws a descriptive error if the token is invalid or revoked.
-      const session = await api.caregiverSession(token.trim(), name.trim());
-      setCaregiverShift(token.trim(), session.session_token, name.trim());
+      const session = await api.caregiverSession(inviteToken, name.trim());
+      setCaregiverShift(inviteToken, session.session_token, name.trim());
       router.replace("/(caregiver)/(tabs)/home");
     } catch (err: any) {
       setError(caregiverAccessMessage(err, "Could not start this shift. Ask the parent for a new link."));
