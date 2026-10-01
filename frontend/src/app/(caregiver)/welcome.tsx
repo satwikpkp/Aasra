@@ -104,7 +104,7 @@ export default function CaregiverWelcomeScreen() {
             placeholder="Paste token from parent's shared link"
             autoCapitalize="none"
             autoCorrect={false}
-            hint="Paste the token or the last part of the careloop://c/… link. Do not screenshot or forward it."
+            hint="Paste the token the parent shared. Do not screenshot or forward it."
             error={!token.trim() && error?.includes("token") ? error : undefined}
           />
 

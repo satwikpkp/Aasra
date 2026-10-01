@@ -108,15 +108,12 @@ export default function LinksScreen() {
   const shareLink = async (link: CaregiverLink) => {
     const secret = freshSecrets[link.link_id];
     if (!secret) return;
-    // On the web, share a normal browser URL so it opens the deployed site
-    // directly. Native builds continue to use the app deep link from the API.
-    const shareUrl = Platform.OS === "web" && typeof window !== "undefined"
-      ? `${window.location.origin}/c/${encodeURIComponent(secret.token)}`
-      : secret.url;
-    const message = `Aasra shift link for ${profileName}\n${shareUrl}\nThis link lets a caregiver view handover, chat, and the emergency card. It does not let them change care records.`;
+    // On the website, copy only the token because the caregiver welcome screen
+    // asks them to paste the token. Native builds share the app deep link.
+    const message = `Aasra shift link for ${profileName}\n${secret.url}\nThis link lets a caregiver view handover, chat, and the emergency card. It does not let them change care records.`;
     if (Platform.OS === "web") {
       try {
-        await navigator.clipboard.writeText(shareUrl);
+        await navigator.clipboard.writeText(secret.token);
         setCopied(link.link_id);
         setTimeout(() => setCopied(null), 2000);
       } catch {
@@ -233,14 +230,16 @@ export default function LinksScreen() {
               </View>
               {secret ? (
                 <Text style={styles.shareHint}>
-                  Share this link now. The full invite will not be shown again after you leave this screen.
+                  {Platform.OS === "web"
+                    ? "Copy and share this token now. It will not be shown again after you leave this screen."
+                    : "Share this link now. The full invite will not be shown again after you leave this screen."}
                 </Text>
               ) : null}
               <View style={styles.actions}>
                 {canShare ? (
                   <SecondaryButton
                     compact
-                    label={copied === link.link_id ? "Copied!" : "Share"}
+                    label={copied === link.link_id ? "Copied!" : Platform.OS === "web" ? "Copy token" : "Share"}
                     onPress={() => void shareLink(link)}
                     icon={<Ionicons name="share-outline" size={16} color={colors.text} />}
                   />
