@@ -7,7 +7,7 @@ import { Screen } from "@/components/ui/Screen";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { useSession } from "@/context/SessionContext";
 import { api, type HandoverPayload } from "@/services/api";
-import { colors, typography } from "@/constants/theme";
+import { colors, spacing, typography } from "@/constants/theme";
 
 export default function HandoverScreen() {
   const { profileId, firebaseUser } = useSession();
