@@ -29,7 +29,7 @@ export function Screen({
   showNav = true,
   showMenu = true,
   bottomInset = 32,
-  contentMaxWidth = 1120,
+  contentMaxWidth,
   style,
   avatarInitials: _avatarInitials,  // accepted but unused — caregiver screens pass this
   onMenuPress: externalMenuPress,
@@ -44,7 +44,7 @@ export function Screen({
       style={[
         styles.content,
         padded && styles.padded,
-        { maxWidth: contentMaxWidth },
+        contentMaxWidth ? { maxWidth: contentMaxWidth } : null,
         { paddingBottom: bottomInset + insets.bottom },
         style,
       ]}
@@ -96,7 +96,6 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     width: "100%",
-    maxWidth: 1120,
     alignSelf: "center",
     gap: spacing.md,
     paddingTop: spacing.lg,

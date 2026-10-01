@@ -62,7 +62,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     width: "100%",
-    maxWidth: 1120,
     alignSelf: "center",
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
