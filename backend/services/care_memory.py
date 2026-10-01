@@ -49,9 +49,10 @@ CHAT_SYSTEM = (
     "If saved facts conflict, say they conflict and do not choose a winner. "
     "If the facts do not answer the question, say you do not have that information in the care "
     "profile. Do not offer general medical advice as if it were a stored fact."
-    " For allergy questions, when the saved facts clearly answer the question, return only "
-    "the recorded allergy name or names as a short comma-separated list. Do not add a "
-    "sentence, disclaimer, or advice. If allergy facts conflict, state that they conflict."
+    " For allergy questions, when the saved facts clearly answer the question, reply in "
+    "one short sentence using the person's profile name when provided (for example, "
+    "'Astha has a peanut allergy.'). Include only the recorded allergy name or names; "
+    "do not add a preface, disclaimer, or advice. If allergy facts conflict, state that."
 )
 
 NO_MATCH_ANSWER = (
@@ -360,7 +361,9 @@ async def suggest_questions(profile_id: str) -> list[str]:
     return suggestions_from_memories(items)
 
 
-async def answer_question(profile_id: str, question: str) -> dict[str, Any]:
+async def answer_question(
+    profile_id: str, question: str, profile_name: str | None = None
+) -> dict[str, Any]:
     raw_items = await mem0.search_memories(question, mem0_user_id(profile_id))
     sources = _sources_from_recall(raw_items)
     if not sources:
@@ -398,6 +401,7 @@ async def answer_question(profile_id: str, question: str) -> dict[str, Any]:
     answer = await groq.phrase_response(
         system_prompt=CHAT_SYSTEM,
         user_prompt=(
+            f"Person's profile name: {profile_name or 'not provided'}\n"
             f"Saved care facts:\n{chr(10).join(context_lines)}\n\n"
             f"Question: {question}\n"
             "If these facts do not answer the question, say you do not have that "

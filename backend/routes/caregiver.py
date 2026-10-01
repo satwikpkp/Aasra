@@ -92,7 +92,12 @@ async def caregiver_chat(
 ) -> ChatResponse:
     profile_id = await _profile_from_session(x_caregiver_token, x_caregiver_session)
     try:
-        result = await care_memory.answer_question(profile_id, body.question)
+        profile = await firebase.get_profile(profile_id)
+        result = await care_memory.answer_question(
+            profile_id, body.question, (profile or {}).get("name")
+        )
+    except FirestoreError as exc:
+        raise HTTPException(status_code=503, detail="Could not load the care profile.") from exc
     except (Mem0Error, GroqError) as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return ChatResponse.model_validate(result)

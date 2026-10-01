@@ -36,7 +36,9 @@ async def chat(
     _profile: dict = Depends(require_owned_profile),
 ) -> ChatResponse:
     try:
-        result = await care_memory.answer_question(profile_id, body.question)
+        result = await care_memory.answer_question(
+            profile_id, body.question, _profile.get("name")
+        )
     except (Mem0Error, GroqError) as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return ChatResponse.model_validate(result)
