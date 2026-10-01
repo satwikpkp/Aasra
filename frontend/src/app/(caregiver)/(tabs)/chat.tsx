@@ -226,6 +226,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     backgroundColor: colors.white,
     ...typography.body,
+    fontSize: 16,
     color: colors.text,
   },
   sendBtn: {

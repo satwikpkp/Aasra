@@ -42,7 +42,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     ...typography.body,
     fontFamily: "JetBrainsMono-Medium",
-    fontSize: 14,
+    // Mobile browsers zoom the page when a focused input uses text below 16px.
+    // Keep this at 16px so focusing a field doesn't shift the layout sideways.
+    fontSize: 16,
     color: colors.text,
   },
   inputError: {
