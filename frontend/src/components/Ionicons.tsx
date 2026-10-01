@@ -74,6 +74,8 @@ export default function Ionicons({
       size={size}
       color={color}
       aria-hidden={true}
+      role="presentation"
+      accessibilityElementsHidden={true}
       importantForAccessibility="no"
       {...rest}
     />
