@@ -49,6 +49,9 @@ CHAT_SYSTEM = (
     "If saved facts conflict, say they conflict and do not choose a winner. "
     "If the facts do not answer the question, say you do not have that information in the care "
     "profile. Do not offer general medical advice as if it were a stored fact."
+    " For allergy questions, when the saved facts clearly answer the question, return only "
+    "the recorded allergy name or names as a short comma-separated list. Do not add a "
+    "sentence, disclaimer, or advice. If allergy facts conflict, state that they conflict."
 )
 
 NO_MATCH_ANSWER = (
