@@ -13,7 +13,7 @@ export default function AdminProfileScreen() {
 
   return (
     <Screen navTitle="Profile" navSubtitle="Account & care settings">
-      <Card style={styles.card} soft padding="md">
+      <Card soft padding="md">
         <View style={styles.row}>
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>P</Text>
@@ -61,7 +61,6 @@ export default function AdminProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  card: { marginBottom: spacing.lg },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   avatar: {
     width: 56,
@@ -74,5 +73,5 @@ const styles = StyleSheet.create({
   avatarText: { ...typography.h2, color: colors.primary },
   name: { ...typography.h3, color: colors.text },
   meta: { ...typography.bodySmall, color: colors.textSecondary },
-  section: { ...typography.h3, color: colors.text, marginBottom: spacing.sm, marginTop: spacing.md },
+  section: { ...typography.h3, color: colors.text },
 });

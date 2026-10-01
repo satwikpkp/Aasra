@@ -7,7 +7,7 @@ import { Screen } from "@/components/ui/Screen";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { useSession } from "@/context/SessionContext";
 import { api, type HandoverPayload } from "@/services/api";
-import { colors, spacing, typography } from "@/constants/theme";
+import { colors, typography } from "@/constants/theme";
 
 export default function HandoverScreen() {
   const { profileId, firebaseUser } = useSession();
@@ -72,8 +72,7 @@ const styles = StyleSheet.create({
   lead: {
     ...typography.bodySmall,
     color: colors.textSecondary,
-    marginBottom: spacing.md,
   },
-  errorCard: { backgroundColor: colors.dangerLight, marginBottom: spacing.md, gap: spacing.sm },
+  errorCard: { backgroundColor: colors.dangerLight, gap: spacing.sm },
   errorText: { ...typography.body, color: colors.danger },
 });

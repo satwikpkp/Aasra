@@ -19,7 +19,7 @@ export function IdentityCard({
   ...rest
 }: Props) {
   return (
-    <Card {...rest} style={[styles.card, style]} padding="md" soft>
+    <Card {...rest} style={style} padding="md" soft>
       <View style={styles.row}>
         <View style={styles.text}>
           <Text style={styles.title}>{title}</Text>
@@ -32,7 +32,6 @@ export function IdentityCard({
 }
 
 const styles = StyleSheet.create({
-  card: { marginBottom: spacing.lg },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   text: { flex: 1, gap: 2 },
   title: { ...typography.h2, color: colors.text },

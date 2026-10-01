@@ -258,17 +258,17 @@ export default function LinksScreen() {
 }
 
 const styles = StyleSheet.create({
-  privacyCard: { gap: spacing.sm, marginBottom: spacing.md, backgroundColor: colors.primaryLight },
+  privacyCard: { gap: spacing.sm, backgroundColor: colors.primaryLight },
   privacyTitle: { ...typography.h3, color: colors.text },
   privacyBody: { ...typography.bodySmall, color: colors.textSecondary },
-  confirmCard: { backgroundColor: colors.warningLight, gap: spacing.md, marginBottom: spacing.md },
+  confirmCard: { backgroundColor: colors.warningLight, gap: spacing.md },
   confirmTitle: { ...typography.h3, color: colors.text },
   confirmBody: { ...typography.bodySmall, color: colors.textSecondary },
-  sectionTitle: { ...typography.h3, color: colors.text, marginTop: spacing.lg, marginBottom: spacing.sm },
+  sectionTitle: { ...typography.h3, color: colors.text },
   empty: { ...typography.body, color: colors.textSecondary },
-  error: { ...typography.bodySmall, color: colors.danger, marginTop: spacing.sm },
+  error: { ...typography.bodySmall, color: colors.danger },
   center: { alignItems: "center", justifyContent: "center", minHeight: 80 },
-  linkCard: { marginBottom: spacing.sm, gap: spacing.md },
+  linkCard: { gap: spacing.md },
   linkHeader: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   linkIcon: {
     width: 40,

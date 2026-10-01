@@ -348,13 +348,13 @@ export default function MemoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  block: { marginBottom: spacing.md, gap: spacing.md },
-  editor: { marginTop: spacing.lg, gap: spacing.md },
+  block: { gap: spacing.md },
+  editor: { gap: spacing.md },
   editorTitle: { ...typography.h3, color: colors.text },
   label: { ...typography.label, color: colors.text },
   textArea: { minHeight: 140, textAlignVertical: "top", paddingTop: spacing.md },
   error: { ...typography.bodySmall, color: colors.danger },
-  memoryCard: { marginTop: spacing.sm, gap: spacing.sm },
+  memoryCard: { gap: spacing.sm },
   memoryHeader: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
   memoryText: { ...typography.body, color: colors.text },
   memoryMeta: { ...typography.caption, color: colors.textSecondary },

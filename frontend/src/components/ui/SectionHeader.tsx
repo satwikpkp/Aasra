@@ -18,9 +18,8 @@ const styles = StyleSheet.create({
   title: {
     ...typography.h3,
     color: colors.text,
-    marginBottom: spacing.sm,
   },
   spaced: {
-    marginTop: spacing.lg,
+    marginTop: spacing.sm,
   },
 });

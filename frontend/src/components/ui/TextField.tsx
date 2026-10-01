@@ -24,12 +24,16 @@ export function TextField({ label, hint, error, style, ...rest }: Props) {
 const styles = StyleSheet.create({
   wrap: {
     gap: 5,
+    width: "100%",
+    minWidth: 0,
   },
   label: {
     ...typography.label,
     color: colors.textMuted,
   },
   input: {
+    width: "100%",
+    minWidth: 0,
     minHeight: 44,
     borderRadius: radius.sm,
     borderWidth: 1,

@@ -179,7 +179,7 @@ export function HandoverBriefing({
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: spacing.md, marginBottom: spacing.md },
+  wrap: { gap: spacing.md },
   statusCard: { gap: spacing.sm },
   statusHeader: {
     flexDirection: "row",
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   itemHeader: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
   itemText: { ...typography.body, color: colors.text },
   itemMeta: { ...typography.caption, color: colors.textMuted },
-  emptySection: { ...typography.bodySmall, color: colors.textSecondary, marginBottom: spacing.sm },
+  emptySection: { ...typography.bodySmall, color: colors.textSecondary },
   compactHint: { ...typography.caption, color: colors.textMuted },
   actions: { gap: spacing.sm },
 });

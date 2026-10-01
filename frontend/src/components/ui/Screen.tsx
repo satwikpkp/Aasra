@@ -14,6 +14,7 @@ type Props = ViewProps & {
   showNav?: boolean;
   showMenu?: boolean;
   bottomInset?: number;
+  contentMaxWidth?: number;
   avatarInitials?: string;
   /** Override the menu-button handler. When provided the built-in DrawerMenu is NOT rendered. */
   onMenuPress?: () => void;
@@ -28,6 +29,7 @@ export function Screen({
   showNav = true,
   showMenu = true,
   bottomInset = 32,
+  contentMaxWidth = 1120,
   style,
   avatarInitials: _avatarInitials,  // accepted but unused — caregiver screens pass this
   onMenuPress: externalMenuPress,
@@ -42,6 +44,7 @@ export function Screen({
       style={[
         styles.content,
         padded && styles.padded,
+        { maxWidth: contentMaxWidth },
         { paddingBottom: bottomInset + insets.bottom },
         style,
       ]}
@@ -53,7 +56,7 @@ export function Screen({
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       {showNav ? (
-      <TopNav
+        <TopNav
           title={navTitle}
           subtitle={navSubtitle}
           onMenuPress={menuHandler}
@@ -90,6 +93,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.canvas,
   },
   scrollContent: { flexGrow: 1 },
-  content: { flex: 1 },
-  padded: { paddingHorizontal: spacing.md },
+  content: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 1120,
+    alignSelf: "center",
+    gap: spacing.md,
+    paddingTop: spacing.lg,
+  },
+  padded: { paddingHorizontal: spacing.lg },
 });

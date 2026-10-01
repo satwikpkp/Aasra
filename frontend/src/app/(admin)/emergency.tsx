@@ -394,9 +394,9 @@ function ContactEditor({
 }
 
 const styles = StyleSheet.create({
-  errorCard: { backgroundColor: colors.dangerLight, gap: spacing.md, marginBottom: spacing.md },
+  errorCard: { backgroundColor: colors.dangerLight, gap: spacing.md },
   errorText: { ...typography.body, color: colors.danger },
-  confirmCard: { backgroundColor: colors.warningLight, gap: spacing.md, marginBottom: spacing.md },
+  confirmCard: { backgroundColor: colors.warningLight, gap: spacing.md },
   confirmTitle: { ...typography.h3, color: colors.text },
   confirmBody: { ...typography.bodySmall, color: colors.textSecondary },
   buttonRow: { gap: spacing.sm, marginTop: spacing.md },

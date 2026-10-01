@@ -31,7 +31,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
-    marginBottom: spacing.sm,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.md,

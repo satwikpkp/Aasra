@@ -136,11 +136,14 @@ const styles = StyleSheet.create({
     gap: spacing.xl,
   },
   logoWrap: {
+    width: "100%",
+    maxWidth: 460,
+    alignSelf: "center",
     alignItems: "center",
     paddingBottom: spacing.sm,
   },
-  form: { gap: spacing.md },
+  form: { width: "100%", maxWidth: 460, alignSelf: "center", gap: spacing.md },
   errorText: { ...typography.bodySmall, color: colors.danger },
-  footer: { ...typography.bodySmall, color: colors.textSecondary, textAlign: "center" },
+  footer: { width: "100%", maxWidth: 460, alignSelf: "center", ...typography.bodySmall, color: colors.textSecondary, textAlign: "center" },
   link: { color: colors.primary, fontWeight: "600" },
 });

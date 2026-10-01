@@ -113,6 +113,9 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   actions: {
+    width: "100%",
+    maxWidth: 460,
+    alignSelf: "center",
     gap: spacing.sm,
   },
 });

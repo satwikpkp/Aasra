@@ -39,7 +39,7 @@ export default function CreateProfileScreen() {
   };
 
   return (
-    <Screen showNav={false} scroll padded bottomInset={32}>
+    <Screen showNav={false} scroll padded bottomInset={32} contentMaxWidth={560}>
       <View style={styles.header}>
         <Text style={styles.title}>Create care profile</Text>
         <Text style={styles.subtitle}>
@@ -74,8 +74,8 @@ export default function CreateProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm, marginBottom: spacing.lg, marginTop: spacing.xl },
+  header: { gap: spacing.sm },
   title: { ...typography.h1, color: colors.text },
   subtitle: { ...typography.body, color: colors.textSecondary },
-  error: { ...typography.bodySmall, color: colors.danger, marginBottom: spacing.sm },
+  error: { ...typography.bodySmall, color: colors.danger },
 });

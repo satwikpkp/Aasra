@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   backText: { ...typography.bodySmall, color: colors.textSecondary },
-  form: { gap: spacing.md },
+  form: { width: "100%", maxWidth: 460, alignSelf: "center", gap: spacing.md },
   error: {
     ...typography.bodySmall,
     color: colors.danger,

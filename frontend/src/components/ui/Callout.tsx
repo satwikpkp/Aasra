@@ -10,7 +10,7 @@ type Props = {
 
 export function Callout({ message, icon = "information-circle-outline" }: Props) {
   return (
-    <Card soft padding="md" style={styles.card}>
+    <Card soft padding="md">
       <View style={styles.row}>
         <Ionicons name={icon} size={iconSize.lg} color={colors.primary} />
         <Text style={styles.text}>{message}</Text>
@@ -20,7 +20,6 @@ export function Callout({ message, icon = "information-circle-outline" }: Props)
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: spacing.md },
   row: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start" },
   text: { ...typography.bodySmall, color: colors.textSecondary, flex: 1 },
 });

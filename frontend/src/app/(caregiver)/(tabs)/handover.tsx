@@ -98,7 +98,7 @@ export default function CaregiverHandoverScreen() {
 }
 
 const styles = StyleSheet.create({
-  lead: { ...typography.bodySmall, color: colors.textSecondary, marginBottom: spacing.md },
+  lead: { ...typography.bodySmall, color: colors.textSecondary },
   errorCard: { backgroundColor: colors.dangerLight, gap: spacing.sm },
   errorText: { ...typography.body, color: colors.danger },
 });

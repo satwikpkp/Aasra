@@ -55,7 +55,7 @@ export default function CaregiverProfileScreen() {
           </View>
         </View>
 
-        <Card soft padding="md" style={styles.infoCard}>
+        <Card soft padding="md">
           <View style={styles.infoRow}>
             <View style={styles.infoIcon}>
               <Ionicons name="shield-checkmark-outline" size={18} color={colors.primary} />
@@ -69,7 +69,7 @@ export default function CaregiverProfileScreen() {
           </View>
         </Card>
 
-        <Card soft padding="md" style={styles.noteCard}>
+        <Card soft padding="md">
           <View style={styles.noteRow}>
             <Ionicons name="information-circle-outline" size={18} color={colors.textSecondary} />
             <Text style={styles.noteText}>
@@ -98,7 +98,7 @@ export default function CaregiverProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  avatarBlock: { alignItems: "center", gap: spacing.sm, marginBottom: spacing.xl },
+  avatarBlock: { alignItems: "center", gap: spacing.sm },
   avatar: {
     width: 88,
     height: 88,
@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
   },
   shiftDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.success },
   shiftLabel: { ...typography.caption, color: colors.success, fontWeight: "700" },
-  infoCard: { marginBottom: spacing.sm },
   infoRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   infoIcon: {
     width: 38,
@@ -133,7 +132,6 @@ const styles = StyleSheet.create({
   infoText: { flex: 1 },
   infoLabel: { ...typography.label, color: colors.textSecondary },
   infoValue: { ...typography.body, color: colors.text, fontFamily: typography.numeric.fontFamily, marginTop: 2 },
-  noteCard: { marginBottom: spacing.xl },
   noteRow: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start" },
   noteText: { ...typography.bodySmall, color: colors.textSecondary, flex: 1, lineHeight: 20 },
   buttons: { gap: spacing.sm },

@@ -47,7 +47,7 @@ export function ProfileSummary({ summary }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: spacing.sm, marginBottom: spacing.md },
+  card: { gap: spacing.sm },
   header: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   identity: { flex: 1, gap: 4 },
   nameRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
